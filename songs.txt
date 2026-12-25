@@ -1,0 +1,2 @@
+# Cu phap moi dong: Ten bai hat | Ca si | Album | (tuy chon: link YouTube/MP4/MP3)
+# Sau khi sua file nay, chay: python update_music.py

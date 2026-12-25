@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitero Lite v6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">Vitero Lite v6</div>
+
+  <div class="player">
+    <div id="nowTitle" class="now-title">Chọn bài hát</div>
+    <div id="nowArtist" class="now-artist">-</div>
+    <audio id="audio" controls preload="none"></audio>
+
+    <div class="row">
+      <button type="button" onclick="prevSong()">&laquo; Trước</button>
+      <button type="button" onclick="togglePlay()">Phát/Dừng</button>
+      <button type="button" onclick="nextSong()">Sau &raquo;</button>
+    </div>
+    <div class="row">
+      <button type="button" id="shuffleBtn" onclick="toggleShuffle()">Ngẫu nhiên: TẮT</button>
+      <button type="button" id="repeatBtn" onclick="toggleRepeat()">Lặp: TẮT</button>
+    </div>
+    <div class="row">
+      <a id="downloadNowBtn" class="dl-btn" href="#" style="display:none;" download>Tải MP3 bài đang chọn</a>
+    </div>
+  </div>
+
+  <div class="filter">
+    <div class="section-label">Tìm trên Internet (MP3 64kbps):</div>
+    <div class="online-row">
+      <input type="text" id="onlineInput" placeholder="Nhập tên bài / ca sĩ...">
+      <button type="button" class="btn-pink" onclick="searchOnline()">Tìm</button>
+    </div>
+    <div id="onlineStatus" class="online-status"></div>
+    <ul id="onlineResults" class="playlist online-list"></ul>
+  </div>
+
+  <div class="filter">
+    <div class="section-label">Thư viện có sẵn:</div>
+    <select id="albumSelect" onchange="changeAlbum()">
+      <option value="">Tất cả Album</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="Lọc trong thư viện..." onkeyup="filterSongs()">
+  </div>
+
+  <ul id="playlist" class="playlist"></ul>
+
+  <div class="pager">
+    <button type="button" onclick="prevPage()">&lt;</button>
+    <span id="pageInfo">1/1</span>
+    <button type="button" onclick="nextPage()">&gt;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
