@@ -862,3 +862,4 @@ function searchOnline() {
   };
   xhr.send();
 }
+var API_BASE = "https://ten-backend-cua-ban.onrender.com";
