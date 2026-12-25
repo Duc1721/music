@@ -125,3 +125,16 @@ def download_mp3(url: str = Query(..., min_length=5), title: str = Query("song")
         filename=f"{safe_name}.mp3",
         background=BackgroundTask(cleanup_dir, tmpdir),
     )
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://duc1721.github.io",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
